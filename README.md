@@ -40,6 +40,12 @@ An object-oriented telephone directory application demonstrating sorted collecti
 * **Sorted Map & Iteration**: Uses `TreeMap<TelephoneNumber, TelephoneEntry>` inside `TelephoneDirectory` to maintain sorted entries and exposes an unmodifiable `Iterator` for safe traversal in `DirectoryPrinter`.
 * **Duplicate Prevention**: Throws a custom `DuplicateTelephoneNumberException` when attempting to register an already existing phone number, preventing silent overwrites.
 
+### 📁 [Task 07 - Exceptions](./Task-07-Exceptions)
+A command-line vector addition application demonstrating custom checked exceptions, decoupled error reporting, and resilient input parsing.
+* **Custom Checked Exception (`DifferentVectorsLengthsException`)**: Encapsulates an immutable snapshot of all vector lengths (`List.copyOf`) when a dimension mismatch occurs, allowing the catching layer (`VectorsApp`) to format diagnostic messages using `OrdinalNames` without accessing internal state from `VectorSum`.
+* **Fault-Tolerant Parsing (`LineParser`)**: Splits comma-separated user input and ignores non-numeric tokens while preserving valid floating-point elements inside an immutable `NumberVector`.
+* **Separation of Concerns**: Splits input acquisition (`GetData`), arithmetic validation (`VectorSum`), console output (`ResultPrinter`), and retry-loop control flow (`VectorsApp`) into dedicated classes.
+
 ---
 
 ## Compilation & Execution
@@ -47,4 +53,4 @@ Navigate to the specific task directory and use the standard Java compiler (`jav
 
 ```bash
 javac *.java
-java DirectoryApplication
+java VectorsApp 3
